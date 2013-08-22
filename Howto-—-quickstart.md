@@ -123,3 +123,47 @@ IPRoute objects have many methods to get the information about Linux network obj
 But IPRoute objects start additional threads to implement transparent authentication, message reassembling and so on. Sometimes it can become an overkill for simple projects, in these cases consider usage of IPRSocket.
 
 Starting and usage of remote IPRoute objects is described in the project documentation, with all the pros and contras: http://peet.spb.ru/pyroute2/remote.html
+
+# Even more
+
+The library has also IPDB module. It is a database synchronized with the kernel, containing some of the information. It can be used also to set up IP settings in a transactional manner:
+
+```
+>>> from pyroute2 import IPDB
+>>> from pprint import pprint
+>>> ip = IPDB()
+>>> pprint(ip.by_name.keys())
+['bond0',
+ 'lo',
+ 'vnet0',
+ 'em1',
+ 'wlan0',
+ 'macvtap0',
+ 'dummy0',
+ 'virbr0-nic',
+ 'virbr0']
+>>> ip.lo
+{'promiscuity': 0,
+ 'operstate': 'UNKNOWN',
+ 'qdisc': 'noqueue',
+ 'group': 0,
+ 'family': 0,
+ 'index': 1,
+ 'linkmode': 0,
+ '__align': 0,
+ 'ipaddr': [('127.0.0.1', 8), ('::1', 128)],
+ 'mtu': 65536,
+ 'broadcast': '00:00:00:00:00:00',
+ 'num_rx_queues': 1,
+ 'txqlen': 0,
+ 'ifi_type': 772,
+ 'address': '00:00:00:00:00:00',
+ 'flags': 65609,
+ 'ifname': 'lo',
+ 'num_tx_queues': 1,
+ 'ports': [],
+ 'change': 0}
+>>> 
+```
+
+More info about IPDB look in the docs: http://peet.spb.ru/pyroute2/modules.html#ipdb
