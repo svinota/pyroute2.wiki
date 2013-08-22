@@ -85,6 +85,41 @@ IPRoute objects allows not only simple monitoring or querying of RT netlink, but
 >>> 
 ```
 
+IPRoute objects have many methods to get the information about Linux network objects:
+
+```
+>>> pprint(ip.get_routes()[0])
+{'attrs': [('RTA_TABLE', 254),
+           ('RTA_GATEWAY', '10.34.131.254'),
+           ('RTA_OIF', 2)],
+ 'dst_len': 0,
+ 'event': 'RTM_NEWROUTE',
+ 'family': 2,
+ 'flags': 0,
+ 'proto': 4,
+ 'scope': 0,
+ 'src_len': 0,
+ 'table': 254,
+ 'tos': 0,
+ 'type': 1}
+>>> pprint(ip.get_neighbors()[0])
+{'attrs': [('NDA_DST', 'ff02::2'),
+           ('NDA_LLADDR', '33:33:00:00:00:02'),
+           ('NDA_PROBES', 0),
+           ('NDA_CACHEINFO',
+            {'ndm_confirmed': 309550224,
+             'ndm_refcnt': 0,
+             'ndm_updated': 309544224,
+             'ndm_used': 309544224})],
+ 'event': 'RTM_NEWNEIGH',
+ 'family': 10,
+ 'flags': 0,
+ 'ifindex': 33554432,
+ 'ndm_type': 64,
+ 'state': 0}
+>>>
+```
+
 But IPRoute objects start additional threads to implement transparent authentication, message reassembling and so on. Sometimes it can become an overkill for simple projects, in these cases consider usage of IPRSocket.
 
 Starting and usage of remote IPRoute objects is described in the project documentation, with all the pros and contras: http://peet.spb.ru/pyroute2/remote.html
