@@ -1,4 +1,79 @@
-# Simple
+# Quickstart
+
+**pyroute2** in two words:
+
+```
+$ sudo pip install pyroute2
+$ cat >example.py <<EOF
+> from pyroute2 import IPRoute
+> ip = IPRoute()
+> print([x.get_attr('IFLA_IFNAME') for x in ip.get_links()])
+> EOF
+$ python example.py 
+['lo', 'p6p1', 'wlan0', 'virbr0', 'virbr0-nic']
+```
+# Main classes
+
+The package contains many classes, but mainly you should work with these:
+
+## NetlinkSocket
+
+Generic netlink socket with some reasonable defaults. Provides a way to get parsed netlink packets.
+* Import link: `from pyroute2.netlink import NetlinkSocket`
+* File: `./pyroute2/netlink/__init__.py`
+
+The simplest class, that connects together the netlink parser and a generic Python `socket` implementation. Provides method `get()` to receive the next message from netlink socket and parse it. It is just simple socket-like class, it implements no buffering or like that. It spawns no additional threads, leaving this up to developers.
+
+**Please note**, that netlink is an asynchronous protocol with non-guaranteed delivery. You should be fast enough to get all the messages in time. If the message flow rate is higher than the speed you parse them with, exceeding messages will be dropped.
+
+Currently, there can be only one object of this class per process. Nämlich, you can create many, but only the first one will receive all the responses from the OS kernel. NetlinkSocket objects are not thread-safe.
+
+## Netlink
+
+Generic netlink parser, that implements core architecture.
+* Import line: `from pyroute2.netlink import Netlink`
+* File: `./pyroute2/netlink/__init__.py`
+
+As with NetlinkSocket class, there can be only one Netlink object per process.
+
+The main goal of this class is to provide an abstract netlink interface. It automatically starts several threads:
+
+```
+>>> from pyroute2.netlink import Netlink
+>>> import threading
+>>> nl = Netlink()
+>>> [x.name for x in threading.enumerate()]
+['MainThread', 'Netlink I/O', 'Masquerade cache', 'Reasm and parsing']
+>>> 
+```
+
+Here the Netlink object is working in the thread it was started from (MainThread). The Netlink object is thread-safe, so you can share it between threads, if your project is multithreaded.
+
+Netlink I/O thread (class `IOThread`) is started automatically, if you don't provide a host to connect to, or the flag `do_connect=False` (see the constructor). Reasm and parsing thread (`IOThread._feed_buffers`) implements the packet buffer, reassembling and parsing. Since messages in the netlink protocol can be dropped, so the primary goal of the I/O thread is to get and enqueue all the packets, the parsing can be done in another thread later with some lower priority — thus allowing to cope with packet bursts. The last one, masquerade cache (`IOThread._expire_masq`), is used, when two Netlink objects are connected through some IPC, be it TCP connection or local UNIX socket (more on the remote netlink see in the docs).
+
+So, if you do not trust threads, that are spawned automatically and are controlled by some internal module logic — better use NetlinkSocket. Just keep in mind, that the packet buffering should be implemented anyway. Somehow.
+
+## nlmsg_base
+
+Base class of all netlink messages.
+* Import line: `from pyroute2.netlink.generic import nlmsg_base`
+* File: `./pyroute2/netlink/generic.py`
+
+This class is used to represent messages as dictionaries, to encode and decode them. You can see usage samples in `./pyroute2/netlink/rtnl/` directory — there are all implemented RTNetlink messages.
+
+## IPRoute
+
+The object, dedicated to work with RTNetlink protocol. Inherits Netlink.
+* Import line: `from pyroute2 import IPRoute`
+* File: `./pyroute2/netlink/iproute.py`
+
+Contains many shortcut functions to work with RTNetlink — get, add, delete addresses, routes, qdiscs and so on.
+
+RTNetlink parser (class MarshalRtnl, file `./pyroute2/netlink/iproute.py`) inherits Marshal class (file `./pyroute2/netlink/__init__.py`), so inspect it carefully, if you want to change the way that the netlink messages are parsed.
+
+# Usage
+
+## Simplest
 
 Threadless RT netlink monitoring with blocking I/O calls:
 
@@ -42,7 +117,7 @@ Threadless RT netlink monitoring with blocking I/O calls:
 
 ```
 
-# More complex
+## More complex
 
 IPRoute objects allows not only simple monitoring or querying of RT netlink, but also clusterization of IPRoute instances. Simple local sample:
 
@@ -124,7 +199,7 @@ But IPRoute objects start additional threads to implement transparent authentica
 
 Starting and usage of remote IPRoute objects is described in the project documentation, with all the pros and contras: http://peet.spb.ru/pyroute2/remote.html
 
-# Even more
+## Even more
 
 The library has also IPDB module. It is a database synchronized with the kernel, containing some of the information. It can be used also to set up IP settings in a transactional manner:
 
