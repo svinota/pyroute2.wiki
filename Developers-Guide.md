@@ -71,6 +71,41 @@ Contains many shortcut functions to work with RTNetlink — get, add, delete add
 
 RTNetlink parser (class MarshalRtnl, file `./pyroute2/netlink/iproute.py`) inherits Marshal class (file `./pyroute2/netlink/__init__.py`), so inspect it carefully, if you want to change the way that the netlink messages are parsed.
 
+## IPDB
+
+Transactional database of RTNetlink objects.
+* Import line: `from pyroute2 import IPDB`
+* File: `./pyroute2/netlink/ipdb.py`
+
+IPDB uses IPRoute as a transport, and monitors all broadcast netlink messages from the kernel, thus keeping the database up-to-date in an asynchronous manner. IPDB inherits `dict` class, and has two keys:
+
+```
+>>> from pyroute2 import IPDB
+>>> ip = IPDB()
+>>> ip.by_name.keys()
+['bond0', 'lo', 'em1', 'wlan0', 'dummy0', 'virbr0-nic', 'virbr0']
+>>> ip.by_index.keys()
+[32, 1, 2, 3, 4, 5, 8]
+>>> ip.keys()
+[32, 1, 2, 3, 4, 5, 8, 'lo', 'em1', 'wlan0', 'bond0', 'dummy0', 'virbr0-nic', 'virbr0']
+>>> ip['em1']['address']
+'f0:de:f1:93:94:0d'
+>>> ip['em1']['ipaddr']
+[('10.34.131.210', 23), ('2620:52:0:2282:f2de:f1ff:fe93:940d', 64), ('fe80::f2de:f1ff:fe93:940d', 64)]
+>>> 
+```
+
+One can address objects in IPDB not only with dict notation, but with dot notation also:
+
+```
+>>> ip.em1.address
+'f0:de:f1:93:94:0d'
+>>> ip.em1.ipaddr
+[('10.34.131.210', 23), ('2620:52:0:2282:f2de:f1ff:fe93:940d', 64), ('fe80::f2de:f1ff:fe93:940d', 64)]
+```
+
+It is up to you, which way to choose. The former, being more flexible, is better for developers, the latter, the shorter form — for system administrators. The usage of IPDB is a quite complex topic, so please refer to the project docs and usage notes below.
+
 # Usage
 
 ## Simplest
