@@ -26,15 +26,11 @@ The simplest class, that connects together the netlink parser and a generic Pyth
 
 **Please note**, that netlink is an asynchronous protocol with non-guaranteed delivery. You should be fast enough to get all the messages in time. If the message flow rate is higher than the speed you parse them with, exceeding messages will be dropped.
 
-Currently, there can be only one object of this class per process. Nämlich, you can create many, but only the first one will receive all the responses from the OS kernel. NetlinkSocket objects are not thread-safe.
-
 ## Netlink
 
 Generic netlink parser, that implements core architecture.
 * Import line: `from pyroute2.netlink import Netlink`
 * File: `./pyroute2/netlink/__init__.py`
-
-As with NetlinkSocket class, there can be only one Netlink object per process.
 
 The main goal of this class is to provide an abstract netlink interface. It automatically starts several threads:
 
@@ -86,11 +82,11 @@ IPDB uses IPRoute as a transport, and monitors all broadcast netlink messages fr
 ['bond0', 'lo', 'em1', 'wlan0', 'dummy0', 'virbr0-nic', 'virbr0']
 >>> ip.by_index.keys()
 [32, 1, 2, 3, 4, 5, 8]
->>> ip.keys()
+>>> ip.interfaces.keys()
 [32, 1, 2, 3, 4, 5, 8, 'lo', 'em1', 'wlan0', 'bond0', 'dummy0', 'virbr0-nic', 'virbr0']
->>> ip['em1']['address']
+>>> ip.interfaces['em1']['address']
 'f0:de:f1:93:94:0d'
->>> ip['em1']['ipaddr']
+>>> ip.interfaces['em1']['ipaddr']
 [('10.34.131.210', 23), ('2620:52:0:2282:f2de:f1ff:fe93:940d', 64), ('fe80::f2de:f1ff:fe93:940d', 64)]
 >>> 
 ```
@@ -98,9 +94,9 @@ IPDB uses IPRoute as a transport, and monitors all broadcast netlink messages fr
 One can address objects in IPDB not only with dict notation, but with dot notation also:
 
 ```
->>> ip.em1.address
+>>> ip.interfaces.em1.address
 'f0:de:f1:93:94:0d'
->>> ip.em1.ipaddr
+>>> ip.interfaces.em1.ipaddr
 [('10.34.131.210', 23), ('2620:52:0:2282:f2de:f1ff:fe93:940d', 64), ('fe80::f2de:f1ff:fe93:940d', 64)]
 ```
 
@@ -252,7 +248,7 @@ The library has also IPDB module. It is a database synchronized with the kernel,
  'dummy0',
  'virbr0-nic',
  'virbr0']
->>> ip.lo
+>>> ip.interfaces.lo
 {'promiscuity': 0,
  'operstate': 'UNKNOWN',
  'qdisc': 'noqueue',
