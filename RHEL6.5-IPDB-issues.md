@@ -3,7 +3,7 @@
 * [ **+** ] create bridge
 * [ **+** ] create bond
 * [ **+** ] create vlan
-* [ **+** ] add port to bridge
-* [ **+** ] add port to bond
+* [ **+** ] add/remove port to/from bridge
+* [ **+** ] add/remove port to/from bond
 * [ - ] **bridge options**
 * [ - ] **bond options**
