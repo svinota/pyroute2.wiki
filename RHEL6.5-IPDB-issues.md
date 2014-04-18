@@ -5,5 +5,5 @@
 * [ **+** ] create vlan
 * [ **+** ] add port to bridge
 * [ **+** ] add port to bond
-
-can be unstable
+* [ - ] **bridge options**
+* [ - ] **bond options**
