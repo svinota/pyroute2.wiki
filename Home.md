@@ -1,1 +1,1 @@
-Welcome to the pyroute2 wiki!
+[Travis CI status](https://travis-ci.org/svinota/pyroute2): ![CI status](https://travis-ci.org/svinota/pyroute2.svg?branch=master)
