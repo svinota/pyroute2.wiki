@@ -26,7 +26,7 @@ socket(PF_INET, SOCK_STREAM, IPPROTO_IP) = 4
 ```
 
 
-quick'n'dirty the proxy code:
+quick'n'dirty proxy code:
 
 
 ```
