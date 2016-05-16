@@ -2,6 +2,8 @@
   * (-) init subsystems on demand
     * interfaces
     * routes
+* parser
+  * (-) add setting to drop msg_seq locking — for threadless applications
 * RX path
   * avoid buffer copying
     * (+) `socket.recv_into()`
