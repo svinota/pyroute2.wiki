@@ -3,7 +3,7 @@
     * interfaces
     * routes
 * parser
-  * (-) add setting to drop msg_seq locking — for threadless applications
+  * (-) add a setting to drop the msg_seq locking — for threadless applications
 * RX path
   * avoid buffer copying
     * (+) `socket.recv_into()`
