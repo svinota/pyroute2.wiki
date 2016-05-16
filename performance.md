@@ -1,3 +1,7 @@
+* IPDB
+  * (-) init subsystems on demand
+    * interfaces
+    * routes
 * RX path
   * avoid buffer copying
     * (+) `socket.recv_into()`
