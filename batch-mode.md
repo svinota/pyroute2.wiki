@@ -1,3 +1,29 @@
+## IPRoute batch mode
+
+… as a netlink packet compiler:
+
+```
+$ python3
+Python 3.4.3 (default, Mar 31 2016, 20:42:37) 
+[GCC 5.3.1 20151207 (Red Hat 5.3.1-2)] on linux
+Type "help", "copyright", "credits" or "license" for more information.
+>>> from pyroute2 import IPBatch
+>>> from pyroute2.common import hexdump
+>>> ip = IPBatch()
+>>> ip.link("add", index=550, ifname="test", kind="dummy")
+>>> ip.link("set", index=550, state="up")
+>>> ip.addr("add", index=550, address="10.0.0.2", mask=24)
+>>> print(hexdump(ip.batch))
+3c:00:00:00:10:00:05:06:00:00:00:00:3a:17:00:00:00:00:00:00:26:02:00:00:00:00:00:
+00:00:00:00:00:09:00:03:00:74:65:73:74:00:00:00:00:10:00:12:00:0a:00:01:00:64:75:
+6d:6d:79:00:00:00:20:00:00:00:13:00:05:06:00:00:00:00:3a:17:00:00:00:00:00:00:26:
+02:00:00:01:00:00:00:01:00:00:00:28:00:00:00:14:00:05:06:00:00:00:00:3a:17:00:00:
+02:18:00:00:26:02:00:00:08:00:01:00:0a:00:00:02:08:00:02:00:0a:00:00:02
+>>> 
+```
+
+… to speed up netlink request:
+
 ```python
 ##
 # experimental code
