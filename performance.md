@@ -1,7 +1,8 @@
 * IPDB
-  * (-) init subsystems on demand
+  * (+) init subsystems on demand
     * interfaces
     * routes
+    * rules
 * parser
   * (-) add a setting to drop the msg_seq locking — for threadless applications
 * RX path
