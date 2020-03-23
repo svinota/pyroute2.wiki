@@ -25,7 +25,9 @@
 >>> (ndb
      .addresses
      .dump()
-     .join(ndb.interfaces.dump(), condition=lambda l, r: l.index == r.index, prefix='r_')
+     .join(ndb.interfaces.dump(),
+           condition=lambda l, r: l.index == r.index,
+           prefix='r_')
      .select('r_ifname', 'address', 'prefixlen'))
 ('lo', '127.0.0.1', 8)
 ('eth0', '10.4.0.10', 24)
@@ -37,7 +39,9 @@
 >>> (ndb
      .addresses
      .dump()
-     .join(ndb.interfaces.dump(), condition=lambda l, r: l.index == r.index, prefix='r_')
+     .join(ndb.interfaces.dump(),
+           condition=lambda l, r: l.index == r.index,
+           prefix='r_')
      .select('r_ifname', 'address', 'prefixlen')
      .format('json'))
 [
