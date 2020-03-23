@@ -1,4 +1,4 @@
-```
+```python
 >>> ndb.addresses.dump()                                                                                                                                                                                                                  
 ('localhost', 0, 2, 8, 128, 254, 1, '127.0.0.1', '127.0.0.1', 'lo', None, None, None, 128)
 ('localhost', 0, 2, 24, 128, 0, 3, '10.4.0.10', '10.4.0.10', 'eth0', '10.4.0.255', None, None, 128)
