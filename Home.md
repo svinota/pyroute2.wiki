@@ -1,1 +1,3 @@
-[Travis CI status](https://travis-ci.org/svinota/pyroute2): ![CI status](https://travis-ci.org/svinota/pyroute2.svg?branch=master)
+Links:
+
+* Documentation: http://docs.pyroute2.org/
